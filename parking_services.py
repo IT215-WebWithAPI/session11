@@ -35,3 +35,7 @@ def create_parking(db: Session, parking: ParkingRequestDTO, req: Request):
     
 def get_all(db: Session):
     return db.query(ParkingModel).all()
+
+
+def get_parking_by_id(db: Session, parking_id: int):
+    return db.query(ParkingModel).filter(ParkingModel.id == parking_id).first()

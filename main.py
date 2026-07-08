@@ -39,3 +39,29 @@ def get_all_parking_slot(req: Request, db: Session = Depends(get_db)):
         "path": str(req.url.path),
         "timestamp": str(datetime.now(timezone.utc).isoformat())
     }
+
+# Trong main.py
+from parking_services import create_parking, get_all, get_parking_by_id # Import thêm hàm mới
+
+@app.get("/parking-slots/{parking_id}")
+def get_parking_slot(parking_id: int, req: Request, db: Session = Depends(get_db)):
+    result = get_parking_by_id(db, parking_id)
+    
+    if not result:
+        # Nếu không tìm thấy, trả về lỗi 404
+        raise HTTPException(status_code=404, detail="Không tìm thấy parking slot với ID này")
+    
+    return {
+        "status_code": 200,
+        "message": "Lấy dữ liệu thành công!",
+        "error": None,
+        "data": {
+            "id": result.id,
+            "slot_code": result.slot_code,
+            "zone_name": result.zone_name,
+            "max_weight": result.max_weight,
+            "is_available": result.is_available
+        },
+        "path": str(req.url.path),
+        "timestamp": str(datetime.now(timezone.utc).isoformat())
+    }
